@@ -17,6 +17,7 @@
   display: flex;
   justify-content: center;
   align-items: center;
+  gap: 1rem;
   padding: 1rem;
   background-color: rgba(10, 25, 47, 0.8);
   border-bottom: 2px solid #00aaff;
@@ -26,37 +27,10 @@
   box-sizing: border-box;
 }
 
-.menu-button {
-  background-color: transparent;
-  border: 2px solid #00aaff;
-  color: #00aaff;
-  padding: 10px 20px;
-  margin: 0 10px;
-  font-size: 1rem;
-  font-weight: bold;
-  text-transform: uppercase;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  text-decoration: none;
-  box-shadow: 0 0 5px rgba(0, 170, 255, 0.5), inset 0 0 5px rgba(0, 170, 255, 0.3);
-}
-
-.menu-button:hover,
-.menu-button.active {
-  background-color: #00aaff;
-  color: #0c0c1e;
-  box-shadow: 0 0 20px rgba(0, 170, 255, 0.8);
-  transform: scale(1.05);
-}
-
-router-outlet + * {
-  padding: 20px;
-}
-
 .main-container {
   display: flex;
   justify-content: center;
   align-items: center;
-  height: 100vh;
-  width: 100%;
+  height: calc(100vh - 76.5px);
+  width: 100vw;
 }
