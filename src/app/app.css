@@ -14,12 +14,15 @@
 }
 
 .menu-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
   display: flex;
   justify-content: center;
   align-items: center;
   gap: 1rem;
   padding: 1rem;
-  background-color: rgba(10, 25, 47, 0.8);
+  background-color: rgba(10, 25, 47, 0.95);
   border-bottom: 2px solid #00aaff;
   box-shadow: 0 0 15px rgba(0, 170, 255, 0.5);
   font-family: 'Orbitron', sans-serif;
@@ -28,9 +31,11 @@
 }
 
 .main-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  height: calc(100vh - 76.5px);
-  width: 100vw;
+    display: flex;
+    justify-content: center;
+    padding-top: calc(76.5px + 1rem);
+    padding-bottom: 1rem;
+    box-sizing: border-box;
+    width: 100vw;
+    overflow: scroll;
 }
