@@ -1,1 +1,26 @@
-<p>settings works!</p>
+ <div class="menu-container">
+        <h1 class="game-title">Preferencias</h1>
+        <div id="status" aria-live="polite"></div>
+        <div class="ufo-form">
+            <div class="field">
+                <label for="ufoCount">Numero de ufos</label>
+                <select id="ufoCount">
+                    <option value="1">1</option>
+                    <option value="2">2</option>
+                    <option value="3">3</option>
+                    <option value="4">4</option>
+                    <option value="5">5</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="gameTime">Tiempo (segundos)</label>
+                <select id="gameTime">
+                    <option value="60">60</option>
+                    <option value="120">120</option>
+                    <option value="180">180</option>
+                </select>
+            </div>
+            <div class="field">
+                <button id="saveBtn" class="menu-button">Guardar</button>
+            </div>
+        </div>

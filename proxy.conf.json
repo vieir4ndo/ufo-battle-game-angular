@@ -1,0 +1,11 @@
+{
+  "/api": {
+    "target": "http://fenw.etsisi.upm.es:10000",
+    "secure": false,
+    "changeOrigin": true,
+    "logLevel": "debug",
+    "pathRewrite": {
+      "^/api": ""
+    }
+  }
+}
