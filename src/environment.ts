@@ -1,3 +1,4 @@
 export const environment = {
-  production: false
+  DEFAULT_UFOS: 1,
+  DEFAULT_GAME_TIME: 60,
 };
