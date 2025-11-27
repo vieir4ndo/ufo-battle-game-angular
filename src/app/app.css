@@ -33,7 +33,7 @@
 .main-container {
     display: flex;
     justify-content: center;
-    padding-top: calc(76.5px + 1rem);
+    padding-top: 76.5px;
     padding-bottom: 1rem;
     box-sizing: border-box;
     width: 100vw;
