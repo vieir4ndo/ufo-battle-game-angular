@@ -1,17 +1,28 @@
 <div class="menu-container">
   <h1 class="game-title">Login de Usuario</h1>
-  <div id="status" aria-live="polite"></div>
-  <div class="ufo-form" id="sign-in-form">
+
+  <ng-container *ngIf="status">
+    <div id="status" class="status-message">{{ status }}</div>
+  </ng-container>
+
+  <div *ngIf="!isLoggedIn" class="ufo-form">
     <div class="field">
       <label for="username">Usuario</label>
-      <input id="username" type="text" />
+      <input id="username" type="text" [(ngModel)]="username" />
     </div>
     <div class="field">
       <label for="password">Contraseña</label>
-      <input id="password" type="password" />
+      <input id="password" type="password" [(ngModel)]="password" (keyup.enter)="loginUser()" />
     </div>
     <div class="field">
-      <button id="menu-button" class="menu-button">Login</button>
+      <button class="menu-button" (click)="loginUser()" [disabled]="loginInProgress">Login</button>
+    </div>
+  </div>
+
+  <div *ngIf="isLoggedIn" class="ufo-form">
+    <p class="status-message">Ya has iniciado sesión.</p>
+    <div class="field">
+    <button id="logoutBtn" class="menu-button" (click)="logout()">Logout</button>
     </div>  
-</div>
+  </div>
 </div>

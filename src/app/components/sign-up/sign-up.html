@@ -1,6 +1,10 @@
     <div class="menu-container">
         <h1 class="game-title">Registro de Usuario</h1>
-        <div id="status" aria-live="polite" *ngIf="status">{{ status }}</div>
+        
+        <ng-container *ngIf="status">
+            <div id="status" class="status-message" >{{ status }}</div>
+        </ng-container>
+
         <div class="ufo-form">
             <div class="field">
                 <label for="username">Usuario (máx 8 caracteres)</label>

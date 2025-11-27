@@ -1,4 +1,4 @@
-import { Component, ViewEncapsulation } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewEncapsulation } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
@@ -19,7 +19,9 @@ export class SignUp {
     status = '';
     isRegistering = false;
 
-    constructor(private http: HttpClient, private router: Router) {}
+    constructor(private http: HttpClient,
+                private router: Router,
+                private readonly cd: ChangeDetectorRef) {}
 
     async registerUser() {
         if (!this.username || !this.email || !this.password || !this.passwordRepeat) {
@@ -57,11 +59,10 @@ export class SignUp {
             ).toPromise();
 
             if (response?.status === 201) {
-                this.status = '¡Usuario creado con éxito! Redirigiendo al menu...';
-                setTimeout(() => {
-                    this.router.navigate([""]);
-                }, 2000);
-            } else if (response?.status === 400) {
+                this.status = '¡Usuario creado con éxito!';
+            }
+        } catch (response: any) {
+            if (response?.status === 400) {
                 this.status = 'Error: Faltan datos en la solicitud.';
             } else if (response?.status === 409) {
                 this.status = 'Error: El nombre de usuario ya existe.';
@@ -70,11 +71,9 @@ export class SignUp {
             } else {
                 this.status = `Error inesperado: ${response?.status}`;
             }
-        } catch (error: any) {
-            console.error('Registration failed:', error);
-            this.status = `Error de conexión. No se pudo completar el registro. ${error.message || ''}`;
         } finally {
             this.isRegistering = false;
+            this.cd.detectChanges();
         }
     }
 }
