@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, Input, ViewChild, Output, EventEmitter } from '@angular/core';
+import { AfterViewInit, Component, Input, ViewChild, Output, EventEmitter, OnDestroy } from '@angular/core';
 import { environment } from '../../../../../environment';
 import { Position } from '../../../../models/position.model';
 
@@ -8,14 +8,14 @@ import { Position } from '../../../../models/position.model';
   templateUrl: './ufo.html',
   styleUrl: './ufo.css',
 })
-export class Ufo implements AfterViewInit {
+export class Ufo implements AfterViewInit, OnDestroy {
   @Input() top: string = '0px';
   @Input() left: string = '0px';
   @Input() id: string = '';
   @Input() gamePaused: boolean = false;
   @Input() hit: boolean = false;
   @ViewChild('ufoElement', { static: false }) element: any;
-  @Output() positionChange: EventEmitter<{id: string, position: Position}> = new EventEmitter<{id: string, position: Position}>();
+  @Output() positionChange: EventEmitter<{ id: string, position: Position }> = new EventEmitter<{ id: string, position: Position }>();
 
   private ufoIntervalId: any;
   private direction: number = 1;
@@ -35,7 +35,7 @@ export class Ufo implements AfterViewInit {
     };
 
     if (this.gamePaused) return;
-    
+
     const el = this.element.nativeElement;
 
     const Rlimit = window.innerWidth;
@@ -60,16 +60,19 @@ export class Ufo implements AfterViewInit {
   }
 
 
-    private emitPosition() {
-      const el = this.element.nativeElement;
-      const pos: Position = {
-        top: el.offsetTop,
-        bottom: window.innerHeight - (el.offsetTop + el.offsetHeight),
-        left: el.offsetLeft,
-        right: window.innerWidth - (el.offsetLeft + el.offsetWidth)
-      };
-      this.positionChange.emit({id: this.id, position: pos});
-    }
+  private emitPosition() {
+    const el = this.element.nativeElement;
+    const pos: Position = {
+      top: el.offsetTop,
+      bottom: window.innerHeight - (el.offsetTop + el.offsetHeight),
+      left: el.offsetLeft,
+      right: window.innerWidth - (el.offsetLeft + el.offsetWidth)
+    };
+    this.positionChange.emit({ id: this.id, position: pos });
+  }
 
+  ngOnDestroy(): void {
+    clearInterval(this.ufoIntervalId);
+  }
 }
 

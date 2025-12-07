@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnInit, output, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnDestroy, OnInit, output, Output, ViewChild } from '@angular/core';
 import { environment } from '../../../../../environment';
 import { Position } from '../../../../models/position.model';
 
@@ -8,7 +8,7 @@ import { Position } from '../../../../models/position.model';
   templateUrl: './missel.html',
   styleUrl: './missel.css',
 })
-export class Missel implements OnInit {
+export class Missel implements OnInit, OnDestroy {
 
   @Input() gamePaused: boolean = false;
   @Input() hitUfo: boolean = false;
@@ -22,7 +22,6 @@ export class Missel implements OnInit {
   private alreadyLaunched: boolean = false;
 
   ngOnInit(): void {
-
     document.addEventListener('keydown', this.keyboardController.bind(this));
     document.addEventListener('keyup', this.keyboardController.bind(this));
     setInterval(() => this.handlePlayerActions(), 15);
@@ -137,4 +136,9 @@ export class Missel implements OnInit {
     this.positionChange.emit(pos);
   }
 
+  ngOnDestroy(): void {
+    document.removeEventListener('keydown', this.keyboardController.bind(this));
+    document.removeEventListener('keyup', this.keyboardController.bind(this));
+    clearInterval(this.pid);
+  }
 }
