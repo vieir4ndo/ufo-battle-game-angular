@@ -1,5 +1,6 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, output, Output, ViewChild } from '@angular/core';
 import { environment } from '../../../../../environment';
+import { Position } from '../../../../models/position.model';
 
 @Component({
   selector: 'app-missel',
@@ -10,13 +11,15 @@ import { environment } from '../../../../../environment';
 export class Missel implements OnInit {
 
   @Input() gamePaused: boolean = false;
-  @Output() alreadyLaunched: boolean = false;
-  @Output() launch: EventEmitter<void> = new EventEmitter<void>();
+  @Input() hitUfo: boolean = false;
+  @Output() positionChange: EventEmitter<Position> = new EventEmitter<Position>();
+  @Output() missedLaunchEvent: EventEmitter<void> = new EventEmitter<void>();
   @ViewChild('missel', { static: false }) element: any;
 
   private keysPressed: { [key: string]: boolean } = {};
   private pid: any;
   private hstep: number = environment.missel_hstep;
+  private alreadyLaunched: boolean = false;
 
   ngOnInit(): void {
 
@@ -45,7 +48,6 @@ export class Missel implements OnInit {
   private pullTrigger() {
     if (this.alreadyLaunched)
       return;
-    this.launch.emit.bind(this.launch)
     this.pid = setInterval(() => this.moveMissileUp(), 15);
     this.alreadyLaunched = true;
   }
@@ -101,15 +103,38 @@ export class Missel implements OnInit {
     if (newTop < 0) newTop = 0;
 
     if (newTop == 0) {
-      clearInterval(this.pid);
-      this.alreadyLaunched = false;
-      el.style.top = null;
-      el.style.left = '300px';
-      el.style.bottom = '10px';
+      this.missedLaunchEvent.emit();
+      this.resetMissile();
+      return;
+    }
+
+    if (this.hitUfo) {
+      this.resetMissile();
       return;
     }
 
     el.style.top = newTop + 'px';
+    this.emitPosition();
+  }
+
+  private resetMissile() {
+    const el = this.element.nativeElement;
+    clearInterval(this.pid);
+    this.alreadyLaunched = false;
+    el.style.top = null;
+    el.style.bottom = '10px';
+    this.emitPosition();
+  }
+
+  private emitPosition() {
+    const el = this.element.nativeElement;
+    const pos: Position = {
+      top: el.offsetTop,
+      bottom: window.innerHeight - (el.offsetTop + el.offsetHeight),
+      left: el.offsetLeft,
+      right: window.innerWidth - (el.offsetLeft + el.offsetWidth)
+    };
+    this.positionChange.emit(pos);
   }
 
 }

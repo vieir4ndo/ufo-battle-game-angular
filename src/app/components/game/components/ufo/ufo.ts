@@ -1,5 +1,6 @@
-import { AfterViewInit, Component, Input, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Input, ViewChild, Output, EventEmitter } from '@angular/core';
 import { environment } from '../../../../../environment';
+import { Position } from '../../../../models/position.model';
 
 @Component({
   selector: 'app-ufo',
@@ -12,7 +13,9 @@ export class Ufo implements AfterViewInit {
   @Input() left: string = '0px';
   @Input() id: string = '';
   @Input() gamePaused: boolean = false;
+  @Input() hit: boolean = false;
   @ViewChild('ufoElement', { static: false }) element: any;
+  @Output() positionChange: EventEmitter<{id: string, position: Position}> = new EventEmitter<{id: string, position: Position}>();
 
   private ufoIntervalId: any;
   private direction: number = 1;
@@ -25,6 +28,11 @@ export class Ufo implements AfterViewInit {
   }
 
   private moveUFOs(): void {
+    if (this.hit) {
+      this.element.nativeElement.setAttribute('src', '/assets/imgs/explosion.gif');
+      clearInterval(this.ufoIntervalId);
+      return;
+    };
 
     if (this.gamePaused) return;
     
@@ -48,7 +56,20 @@ export class Ufo implements AfterViewInit {
     }
 
     el.style.left = (hpos_ufo + step) + 'px';
+    this.emitPosition();
   }
+
+
+    private emitPosition() {
+      const el = this.element.nativeElement;
+      const pos: Position = {
+        top: el.offsetTop,
+        bottom: window.innerHeight - (el.offsetTop + el.offsetHeight),
+        left: el.offsetLeft,
+        right: window.innerWidth - (el.offsetLeft + el.offsetWidth)
+      };
+      this.positionChange.emit({id: this.id, position: pos});
+    }
 
 }
 
