@@ -3,6 +3,7 @@ import { NgFor } from '@angular/common';
 import { Ufo } from './components/ufo/ufo';
 import { environment } from '../../../environment';
 import { Missel } from './components/missel/missel';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-game',
@@ -29,6 +30,8 @@ export class Game implements OnInit, AfterViewInit {
   private timerIntervalId: any;
   gamePaused: boolean = false;
 
+  constructor(private router: Router) { }
+
   ngOnInit(): void {
     const settings = JSON.parse(localStorage.getItem('ufo_settings') || '{}');
     this.ufoCount = settings.ufoCount || environment.DEFAULT_UFOS;
@@ -45,8 +48,8 @@ export class Game implements OnInit, AfterViewInit {
 
   ngAfterViewInit(): void {
     this.timer.nativeElement.innerHTML = (this.gameTime != undefined) ? Number(this.gameTime) + "s" : "" + environment.DEFAULT_GAME_TIME + "s";
-    this.timerIntervalId = setInterval(() => this.UpdateTimer(), 1000);
     this.checkLoginStatus();
+    this.timerIntervalId = setInterval(() => this.UpdateTimer(), 1000);
   }
 
   pauseGame() {
@@ -69,11 +72,13 @@ export class Game implements OnInit, AfterViewInit {
 
   private UpdateTimer() {
     let time = Number(this.timer.nativeElement.innerHTML.replace("s", ""));
+    console.log(time);
     let newTime = time - 1;
     this.timer.nativeElement.innerHTML = (newTime) + "s";
 
     if (newTime <= 0) {
-      //gameOver();
+      clearInterval(this.timerIntervalId);
+      this.router.navigate(['/game-finished']);
     }
   }
 
