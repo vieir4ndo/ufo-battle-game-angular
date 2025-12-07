@@ -42,7 +42,6 @@ export class Missel implements OnInit {
     }
   }
 
-
   private pullTrigger() {
     if (this.alreadyLaunched)
       return;
@@ -52,6 +51,8 @@ export class Missel implements OnInit {
   }
 
   private moveMissileRight() {
+
+    if (this.gamePaused) return;
     if (this.alreadyLaunched) return;
 
     const rLimit = window.innerWidth;
@@ -70,6 +71,7 @@ export class Missel implements OnInit {
   }
 
   private moveMissileLeft() {
+    if (this.gamePaused) return;
     if (this.alreadyLaunched) return;
 
     const el = this.element.nativeElement;
@@ -87,6 +89,7 @@ export class Missel implements OnInit {
   }
 
   moveMissileUp() {
+    if (this.gamePaused) return;
     const el = this.element.nativeElement;
 
     if (!el.style.top) el.style.top = (window.innerHeight - 80) + 'px';

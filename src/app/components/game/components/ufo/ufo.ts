@@ -11,6 +11,7 @@ export class Ufo implements AfterViewInit {
   @Input() top: string = '0px';
   @Input() left: string = '0px';
   @Input() id: string = '';
+  @Input() gamePaused: boolean = false;
   @ViewChild('ufoElement', { static: false }) element: any;
 
   private ufoIntervalId: any;
@@ -24,6 +25,9 @@ export class Ufo implements AfterViewInit {
   }
 
   private moveUFOs(): void {
+
+    if (this.gamePaused) return;
+    
     const el = this.element.nativeElement;
 
     const Rlimit = window.innerWidth;
