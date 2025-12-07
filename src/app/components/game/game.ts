@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { NgFor } from '@angular/common';
 import { Ufo } from './components/ufo/ufo';
 import { environment } from '../../../environment';
@@ -16,7 +16,7 @@ import { Position } from '../../models/position.model';
   templateUrl: './game.html',
   styleUrl: './game.css',
 })
-export class Game implements OnInit, AfterViewInit {
+export class Game implements OnInit, AfterViewInit, OnDestroy {
 
   @ViewChild('background', { static: false }) element: any;
   @ViewChild('pausedText', { static: false }) pausedText: any;
@@ -160,6 +160,10 @@ export class Game implements OnInit, AfterViewInit {
     const currentPoints = Number(this.pointsElement.nativeElement.innerHTML);
     const newPoints = currentPoints - environment.POINTS_LOST_PER_MISS;
     this.pointsElement.nativeElement.innerHTML = (newPoints >= 0 ? newPoints : 0).toString();
+  }
+
+  ngOnDestroy(): void {
+    clearInterval(this.timerIntervalId);
   }
 
 }
