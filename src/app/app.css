@@ -37,5 +37,5 @@
     padding-bottom: 1rem;
     box-sizing: border-box;
     width: 100vw;
-    overflow: scroll;
+    overflow: auto;
 }

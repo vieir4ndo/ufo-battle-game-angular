@@ -35,7 +35,7 @@ body {
     border-radius: 10px;
     border: 2px solid #00aaff;
     box-shadow: 0 0 20px rgba(0, 170, 255, 0.6);
-    overflow: scroll;
+    overflow: auto;
     margin-top: 2rem;
     margin-bottom: 2rem;
 }

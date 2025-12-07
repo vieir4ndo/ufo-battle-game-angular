@@ -1,15 +1,1 @@
-<div class="game-container">
-  <app-ufo *ngFor="let ufo of ufos" [data]="ufo"></app-ufo>
-
-  <app-missile [gamePaused]="gamePaused" [alreadyLaunched]="alreadyLaunched" [missile]="missile"></app-missile>
-  <!-- Game controls -->
-  <img id="play-button" src="assets/imgs/play.png" alt="Play" style="height:30px;width:30px;" [class.disabled]="!gamePaused" (click)="resumeGame()">
-  <img id="pause-button" src="assets/imgs/pause.png" alt="Pause" style="height:30px;width:30px;" [class.disabled]="gamePaused" (click)="pauseGame()">
-  <img id="backBtn" src="assets/imgs/home.png" alt="Back" style="height:30px;width:30px;" (click)="backBtn()">
-
-  <!-- Game info -->
-  <div class="glass-background" id="timer">{{ time }}s</div>
-  <div class="glass-background" id='points'>{{ score }}</div>
-  <img id="paused-text" src="assets/imgs/paused.png" alt="Paused" [style.display]="gamePaused ? 'block' : 'none'">
-</div>
-
+<p>game works!</p>
