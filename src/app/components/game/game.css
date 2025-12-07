@@ -1,0 +1,16 @@
+.background {
+  width: 100%;
+  height: calc(100% - 76.5px);
+  background-image: url('/assets/imgs/fondo.jpg');
+  background-size: cover;
+  background-position: center;
+  position: absolute;
+  top: 76.5px;
+  left: 0;
+}
+
+.background-layer {
+  width: 100%;
+  height: 100%;
+  position: relative; /* 🔥 referência pro UFO */
+}
