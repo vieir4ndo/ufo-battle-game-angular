@@ -7,7 +7,7 @@ import { environment } from '../../../../../environment';
   templateUrl: './ufo.html',
   styleUrl: './ufo.css',
 })
-export class Ufo implements AfterViewInit{
+export class Ufo implements AfterViewInit {
   @Input() top: string = '0px';
   @Input() left: string = '0px';
   @Input() id: string = '';
@@ -23,28 +23,28 @@ export class Ufo implements AfterViewInit{
     }, 25);
   }
 
- private moveUFOs(): void {
-  const el = this.element.nativeElement;
+  private moveUFOs(): void {
+    const el = this.element.nativeElement;
 
-  const Rlimit = window.innerWidth;
+    const Rlimit = window.innerWidth;
 
-  let hpos_ufo = parseInt(el.style.left || '0', 10);
-  const width_ufo = el.offsetWidth;
+    let hpos_ufo = parseInt(el.style.left || '0', 10);
+    const width_ufo = el.offsetWidth;
 
-  let step = this.direction === 1 ? this.ufo_hstep : -this.ufo_hstep;
+    let step = this.direction === 1 ? this.ufo_hstep : -this.ufo_hstep;
 
-  if (hpos_ufo + width_ufo >= Rlimit) {
-    this.direction = -1;
-    step = -this.ufo_hstep;
+    if (hpos_ufo + width_ufo >= Rlimit) {
+      this.direction = -1;
+      step = -this.ufo_hstep;
+    }
+
+    if (hpos_ufo <= 0) {
+      this.direction = 1;
+      step = this.ufo_hstep;
+    }
+
+    el.style.left = (hpos_ufo + step) + 'px';
   }
-
-  if (hpos_ufo <= 0) {
-    this.direction = 1;
-    step = this.ufo_hstep;
-  }
-
-  el.style.left = (hpos_ufo + step) + 'px';
-}
 
 }
 
