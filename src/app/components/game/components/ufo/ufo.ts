@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, OnInit, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, Input, ViewChild } from '@angular/core';
 import { environment } from '../../../../../environment';
 
 @Component({
@@ -8,11 +8,14 @@ import { environment } from '../../../../../environment';
   styleUrl: './ufo.css',
 })
 export class Ufo implements AfterViewInit{
+  @Input() top: string = '0px';
+  @Input() left: string = '0px';
+  @Input() id: string = '';
+  @ViewChild('ufoElement', { static: false }) element: any;
 
   private ufoIntervalId: any;
   private direction: number = 1;
   private ufo_hstep: number = environment.ufo_hstep;
-  @ViewChild('ufoElement', { static: false }) element: any;
 
   ngAfterViewInit(): void {
     this.ufoIntervalId = setInterval(() => {

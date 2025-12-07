@@ -1,5 +1,10 @@
 <div class="background">
-  <div class="background-layer">
-<app-ufo></app-ufo>
+  <div #background class="background-layer">
+ <app-ufo
+    *ngFor="let ufo of ufos"
+    [top]="ufo.top"
+    [left]="ufo.left"
+    [id]="ufo.id"
+  ></app-ufo>
 </div>
 </div>

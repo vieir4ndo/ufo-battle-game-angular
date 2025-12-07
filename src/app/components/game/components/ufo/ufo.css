@@ -1,8 +1,6 @@
 .ufo {
-  width: 80px;
+  width: 60px;
   height: auto;
   position: absolute;
-  top: 120px;
-  left: 0;
   will-change: transform;
 }
