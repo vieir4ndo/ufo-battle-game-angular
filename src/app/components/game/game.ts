@@ -72,7 +72,6 @@ export class Game implements OnInit, AfterViewInit {
 
   private UpdateTimer() {
     let time = Number(this.timer.nativeElement.innerHTML.replace("s", ""));
-    console.log(time);
     let newTime = time - 1;
     this.timer.nativeElement.innerHTML = (newTime) + "s";
 

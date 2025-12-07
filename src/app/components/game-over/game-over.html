@@ -1,1 +1,9 @@
-<p>game-over works!</p>
+<div class="menu-container">
+  <h1 class="game-title">{{ title }}</h1>
+   <ng-container *ngIf="status != null">
+        <div id="status" class="status-message">{{ status }}</div>
+    </ng-container>
+  <div class="ufo-form">
+    <button class="menu-button" (click)="restartGame()">Reempezar</button>
+  </div>
+</div>
