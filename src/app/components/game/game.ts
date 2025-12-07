@@ -1,13 +1,16 @@
 import { ChangeDetectorRef, Component, HostListener, OnDestroy, OnInit, ViewChild } from '@angular/core';
 import { Router } from '@angular/router';
 import { MisselModel, Missile } from './missile/missile';
-import { UfoModel } from './ufo/ufo';
+import { Ufo, UfoModel } from './ufo/ufo';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-game',
   templateUrl: './game.html',
   imports: [
-    Missile
+    Missile,
+    Ufo,
+    CommonModule
   ],
   styleUrl: './game.css',
 })
@@ -37,8 +40,12 @@ export class Game implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.settings = JSON.parse(localStorage.getItem('ufo_settings') || '{}');
+    
     const ufoCount = this.settings.ufoCount || 10;
     this.time = this.settings.gameTime || 60;
+
+    console.log('UFO Count:', ufoCount);
+    console.log('Game Time:', this.time);
 
     this.setupGame(ufoCount);
 
@@ -59,8 +66,8 @@ export class Game implements OnInit, OnDestroy {
 
     for (let i = 0; i < ufoCount; i++) {
       const ufo : UfoModel = {
-        left: Math.random() * (gameContainerWidth - 60),
-        bottom: 100 + Math.random() * (gameContainerHeight - 100 - 60 - navHeight),
+        left: Math.random() * (gameContainerWidth - 100), // 100 is ufo width
+        bottom: Math.random() * (gameContainerHeight - 200) + 100, // Appear in a range, avoiding top and bottom edges
         direction: Math.random() < 0.5 ? 1 : -1,
         width: 100,
         hit: false,
@@ -104,26 +111,6 @@ export class Game implements OnInit, OnDestroy {
     };
     localStorage.setItem('lastGameResult', JSON.stringify(result));
     this.router.navigate(['/game-over']); // Assuming you have a route for this
-  }
-
-  moveUFOs(): void {
-    if (this.gamePaused) return;
-    const Rlimit = window.innerWidth;
-    this.ufos.forEach(ufo => {
-      if (ufo.hit) return;
-
-      let step = (ufo.direction === 1) ? this.ufo_hstep : -this.ufo_hstep;
-
-      if (ufo.left + ufo.width >= Rlimit) {
-        ufo.direction = -1;
-        step = -this.ufo_hstep;
-      }
-      if (ufo.left <= 0) {
-        ufo.direction = 1;
-        step = this.ufo_hstep;
-      }
-      ufo.left += step;
-    });
   }
 
   pullTrigger(): void {
@@ -181,6 +168,7 @@ export class Game implements OnInit, OnDestroy {
     }
 
     this.missile.bottom += vstep;
+    this.cd.detectChanges();
   }
 
   @HostListener('window:keydown', ['$event'])

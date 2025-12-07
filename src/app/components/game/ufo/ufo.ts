@@ -7,7 +7,7 @@ import { Component, Input } from '@angular/core';
   styleUrl: './ufo.css',
 })
 export class Ufo {
-  @Input() ufo! : UfoModel;
+  @Input() data! : UfoModel;
 }
 
 export interface UfoModel { 
