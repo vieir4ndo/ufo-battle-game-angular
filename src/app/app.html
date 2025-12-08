@@ -1,12 +1,13 @@
 <nav class="menu-nav">
   <button (click)="goToHome()" class="menu-button">Inicio</button>
   <button (click)="goToLogin()" class="menu-button">Login</button>
-  <button (click)="gotoRegister()" class="menu-button">Registro</button>
+  <ng-container *ngIf="!isLoggedIn">
+    <button (click)="gotoRegister()" class="menu-button">Registro</button>
+  </ng-container>
   <button (click)="goToPlay()" class="menu-button">Jugar</button>
   <button (click)="goToPreferences()" class="menu-button">Preferencias</button>
   <button (click)="goToRecords()" class="menu-button">Records</button>
 </nav>
-
 <div class="main-container">
   <router-outlet />
 </div>

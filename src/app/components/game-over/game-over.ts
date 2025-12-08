@@ -89,6 +89,7 @@ export class GameOver implements OnInit {
             else if (response.status === 401) {
               this.status += ' Error al guardar puntuación: Sesión expirada. Inicie sesión de nuevo.';
               sessionStorage.removeItem('authToken');
+              window.dispatchEvent(new Event('auth-change'));
             }
             else {
               this.status += ` Error al guardar puntuación: ${response.status}`;

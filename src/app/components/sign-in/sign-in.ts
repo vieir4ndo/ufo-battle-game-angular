@@ -1,6 +1,5 @@
 import { ChangeDetectorRef, Component, OnInit, ViewEncapsulation, inject } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
-import { Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
@@ -16,7 +15,6 @@ import { finalize } from 'rxjs/operators';
 export class SignIn implements OnInit {
 
   constructor(private readonly http: HttpClient,
-    private readonly router: Router,
     private readonly cd: ChangeDetectorRef
   ) { }
 
@@ -53,6 +51,7 @@ export class SignIn implements OnInit {
             const token = response.headers.get('Authorization');
             if (token) {
               sessionStorage.setItem('authToken', token);
+              window.dispatchEvent(new Event('auth-change'));
               this.status = '';
               this.isLoggedIn = true;
             } else {
@@ -82,6 +81,7 @@ export class SignIn implements OnInit {
 
   logout(): void {
     sessionStorage.removeItem('authToken');
+    window.dispatchEvent(new Event('auth-change'));
     this.isLoggedIn = false;
     this.cd.detectChanges();
   }

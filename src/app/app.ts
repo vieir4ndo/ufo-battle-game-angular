@@ -1,16 +1,26 @@
-import { Component, signal } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { Component, OnInit, signal, ChangeDetectorRef } from '@angular/core';
 import { Router, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, CommonModule],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
-export class App {
+export class App implements OnInit {
   protected readonly title = signal('juego_ufo_battle_angular');
+  isLoggedIn = false;
 
-  constructor(private readonly router: Router) { }
+  constructor(private readonly router: Router, private cd: ChangeDetectorRef) { }
+
+  ngOnInit(): void {
+    this.checkAuthStatus();
+
+    window.addEventListener('auth-change', () => {
+      this.checkAuthStatus();
+    });
+  }
 
   goToLogin() {
     this.router.navigate(['/login']);
@@ -34,5 +44,12 @@ export class App {
 
   goToHome() {
     this.router.navigate(['/']);
+  }
+
+  checkAuthStatus(): void {
+    const token = sessionStorage.getItem('authToken');
+    console.log('Auth token:', token);
+    this.isLoggedIn = token != null;
+    this.cd.detectChanges();
   }
 }
