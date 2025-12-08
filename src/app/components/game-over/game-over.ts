@@ -78,15 +78,21 @@ export class GameOver implements OnInit {
         'Content-Type': 'application/x-www-form-urlencoded'
       });
 
-      const response = await this.http.post(`/api/records`, body.toString(),
+      await this.http.post(`/api/records`, body.toString(),
         { headers, observe: 'response' })
         .subscribe({
           next: (response) => {
+            this.status = `Su puntuación final fue de ${this.finalScore} puntos.`;
             if (response.status === 201) {
-              this.status = `Su puntuación final fue de ${this.finalScore} puntos. ¡Puntuación guardada con éxito!`;
-              localStorage.removeItem('lastGameResult');
-            } else {
-              this.status = `Error al guardar puntuación: ${response.status}`;
+              this.status += ` ¡Puntuación guardada con éxito!`;
+            }
+            else if (response.status === 401) {
+              this.status += ' Error al guardar puntuación: Sesión expirada. Inicie sesión de nuevo.';
+              sessionStorage.removeItem('authToken');
+            }
+            else {
+              this.status += ` Error al guardar puntuación: ${response.status}`;
+
             }
             this.cd.detectChanges();
           },
@@ -98,7 +104,6 @@ export class GameOver implements OnInit {
     } catch (error) {
       this.status = 'Error de conexión. No se pudo guardar la puntuación.';
     } finally {
-      sessionStorage.removeItem('lastGameResult');
       localStorage.removeItem('lastGameResult');
     }
   }
