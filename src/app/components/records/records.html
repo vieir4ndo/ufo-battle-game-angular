@@ -1,5 +1,5 @@
 <div class="menu-container">
-    <h1 class="game-title">Récords</h1>
+    <h1 class="game-title">Récords Generales</h1>
     <ng-container *ngIf="status != null">
         <div id="status" class="status-message">{{ status }}</div>
     </ng-container>
@@ -24,5 +24,31 @@
                 </tr>
             </tbody>
         </table>
+    </div>
+    <div *ngIf="isLoggedIn" class="personal-records">
+        <h1 class="game-title">Mis Récords</h1>
+        <ng-container *ngIf="personalStatus != null">
+            <div id="personalStatus" class="status-message">{{ personalStatus }}</div>
+        </ng-container>
+        <div *ngIf="personalRecords.length > 0" id="personal-records-table-container">
+            <table class="records-table">
+                <thead>
+                    <tr>
+                        <th>Puntuación</th>
+                        <th>UFOs</th>
+                        <th>Tiempo (s)</th>
+                        <th>Fecha</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let r of personalRecords">
+                        <td>{{ r.punctuation }}</td>
+                        <td>{{ r.ufos }}</td>
+                        <td>{{ r.disposedTime }}s</td>
+                        <td>{{ r.recordDate | date:'short' }}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
     </div>
 </div>
