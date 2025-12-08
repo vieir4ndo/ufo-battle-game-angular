@@ -17,13 +17,59 @@ export class SignUp {
     passwordRepeat = '';
     status = '';
     isRegistering = false;
+    usernameError = '';
+    usernameChecked = false;
+    usernameCheckingInProgress = false;
 
     constructor(private http: HttpClient,
         private readonly cd: ChangeDetectorRef) { }
 
+    onUsernameBlur() {
+        if (!this.username || this.username.trim() === '') {
+            this.usernameError = '';
+            this.usernameChecked = false;
+            return;
+        }
+
+        this.usernameCheckingInProgress = true;
+        this.usernameError = '';
+        this.cd.detectChanges();
+
+
+        this.http.get(`/api/users/${encodeURIComponent(this.username)}`)
+            .subscribe({
+                next: (response: any) => {
+                    this.usernameError = 'El nombre de usuario ya está en uso.';
+                    this.usernameChecked = false;
+                    this.usernameCheckingInProgress = false;
+                    this.cd.detectChanges();
+                },
+                error: (error) => {
+                    if (error?.status === 404) {
+                        this.usernameError = '';
+                        this.usernameChecked = true;
+                        this.status = '';
+                    } else if (error?.status === 400) {
+                        this.usernameError = 'El nombre de usuario no es válido.';
+                        this.usernameChecked = false;
+                    } else {
+                        this.usernameError = 'Error al verificar el nombre de usuario. Inténtelo de nuevo.';
+                        this.usernameChecked = false;
+                    }
+                    this.usernameCheckingInProgress = false;
+                    this.cd.detectChanges();
+                }
+            });
+    }
+
     registerUser() {
         if (!this.username || !this.email || !this.password || !this.passwordRepeat) {
             this.status = 'Por favor, rellene todos los campos.';
+            return;
+        }
+
+        if (!this.usernameChecked) {
+            this.status = 'El nombre de usuario no ha sido verificado o no es válido.';
             return;
         }
 
@@ -70,10 +116,9 @@ export class SignUp {
                 error: (response) => {
                     console.error('Error al registrar usuario:', response);
                     this.status = 'Erro de conexão.';
+                    this.isRegistering = false;
                     this.cd.detectChanges();
                 }
             });
-
-
     }
 }

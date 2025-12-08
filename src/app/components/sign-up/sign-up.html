@@ -6,7 +6,16 @@
     <div class="ufo-form">
         <div class="field">
             <label for="username">Usuario (máx 8 caracteres)</label>
-            <input id="username" type="text" maxlength="8" [(ngModel)]="username" name="username" required />
+            <input id="username" type="text" maxlength="8" [(ngModel)]="username" (blur)="onUsernameBlur()" name="username" required />
+            <ng-container *ngIf="usernameCheckingInProgress">
+                <div class="checking-message">Verificando disponibilidad...</div>
+            </ng-container>
+            <ng-container *ngIf="usernameError">
+                <div id="usernameError" class="error-message">{{ usernameError }}</div>
+            </ng-container>
+            <ng-container *ngIf="usernameChecked && !usernameError">
+                <div id="usernameValid" class="success-message">✓ Nombre de usuario disponible</div>
+            </ng-container>
         </div>
         <div class="field">
             <label for="email">Email</label>

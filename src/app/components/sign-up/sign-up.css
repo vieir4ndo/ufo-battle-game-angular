@@ -1,0 +1,21 @@
+.error-message {
+    color: #ff4444;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+.success-message {
+    color: #44ff44;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    font-weight: 500;
+}
+
+.checking-message {
+    color: #ffaa00;
+    font-size: 0.85rem;
+    margin-top: 5px;
+    font-weight: 500;
+    font-style: italic;
+}
