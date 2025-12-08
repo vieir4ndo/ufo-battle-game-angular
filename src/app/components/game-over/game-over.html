@@ -4,6 +4,15 @@
     <div id="status" class="status-message">{{ status }}</div>
   </ng-container>
   <div class="ufo-form">
-    <button class="menu-button" (click)="restartGame()">Reempezar</button>
+    <ng-container *ngIf="isLoggedIn">
+      <div class="field" *ngIf="!savedSuccessfully">
+        <button class="menu-button" (click)="saveResults()" [disabled]="savingInProgress || savedSuccessfully">
+          Guardar puntuación
+        </button>
+      </div>
+    </ng-container>
+    <div class="field">
+      <button class="menu-button" (click)="restartGame()">Reempezar</button>
+    </div>
   </div>
 </div>

@@ -15,11 +15,33 @@ export class GameOver implements OnInit {
   title = 'Game Over';
   status = '';
   finalScore: number | null = null;
+  isLoggedIn: boolean = false;
+  gameResult: GameResult | null = null;
+  savingInProgress: boolean = false;
+  savedSuccessfully: boolean = false;
 
   constructor(private http: HttpClient, private router: Router, private cd: ChangeDetectorRef) { }
 
   ngOnInit(): void {
-    this.storeResults();
+    const gameResultJSON = localStorage.getItem('lastGameResult');
+    if (!gameResultJSON) {
+      this.status = 'No hay resultados de juego para mostrar.';
+      return;
+    }
+
+    this.gameResult = JSON.parse(gameResultJSON);
+    const gr = this.gameResult as GameResult;
+    this.title = gr.victory ? '¡Victoria!' : 'Game Over';
+    this.finalScore = this.calculateFinalScore(gr);
+
+    const token = sessionStorage.getItem('authToken');
+    this.isLoggedIn = !!token;
+
+    if (!this.isLoggedIn) {
+      this.status = `Su puntuación fue de ${this.finalScore} puntos. Inicie sesión para guardar sus puntos.`;
+    } else {
+      this.status = `Su puntuación fue de ${this.finalScore} puntos. Puede guardar su puntuación si lo desea.`;
+    }
   }
 
   calculateFinalScore(gameResult: GameResult): number {
@@ -47,66 +69,52 @@ export class GameOver implements OnInit {
     return Math.round(Math.max(0, points));
   }
 
-  async storeResults(): Promise<void> {
-    const gameResultJSON = localStorage.getItem('lastGameResult');
-    if (!gameResultJSON) {
-      this.status = 'No hay resultados de juego para guardar.';
-      return;
-    }
-
-    const gameResult: GameResult = JSON.parse(gameResultJSON);
-    this.title = gameResult.victory ? '¡Victoria!' : 'Game Over';
+  saveResults(): void {
+    if (!this.gameResult || this.finalScore == null) return;
 
     const token = sessionStorage.getItem('authToken');
-    this.finalScore = this.calculateFinalScore(gameResult);
-
     if (!token) {
-      this.status = `Su puntuación fue de ${this.finalScore} puntos. Inicie sesión para guardar sus puntos!`;
+      this.status = 'No está autenticado. Inicie sesión para guardar la puntuación.';
       return;
     }
 
+    this.savingInProgress = true;
     this.status = 'Guardando su puntuación...';
+    this.cd.detectChanges();
 
-    try {
-      const body = new HttpParams()
-        .set('punctuation', this.finalScore.toString())
-        .set('ufos', (gameResult.ufoCount || environment.DEFAULT_UFOS).toString())
-        .set('disposedTime', (gameResult.gameTime || environment.DEFAULT_GAME_TIME).toString());
+    const body = new HttpParams()
+      .set('punctuation', this.finalScore.toString())
+      .set('ufos', (this.gameResult.ufoCount || environment.DEFAULT_UFOS).toString())
+      .set('disposedTime', (this.gameResult.gameTime || environment.DEFAULT_GAME_TIME).toString());
 
-      const headers = new HttpHeaders({
-        'Authorization': token,
-        'Content-Type': 'application/x-www-form-urlencoded'
-      });
+    const headers = new HttpHeaders({
+      'Authorization': token,
+      'Content-Type': 'application/x-www-form-urlencoded'
+    });
 
-      await this.http.post(`/api/records`, body.toString(),
-        { headers, observe: 'response' })
-        .subscribe({
-          next: (response) => {
-            this.status = `Su puntuación final fue de ${this.finalScore} puntos.`;
-            if (response.status === 201) {
-              this.status += ` ¡Puntuación guardada con éxito!`;
-            }
-            else if (response.status === 401) {
-              this.status += ' Error al guardar puntuación: Sesión expirada. Inicie sesión de nuevo.';
-              sessionStorage.removeItem('authToken');
-              window.dispatchEvent(new Event('auth-change'));
-            }
-            else {
-              this.status += ` Error al guardar puntuación: ${response.status}`;
-
-            }
-            this.cd.detectChanges();
-          },
-          error: (err) => {
-            this.status = 'Erro de conexão.';
-            this.cd.detectChanges();
+    this.http.post(`/api/records`, body.toString(), { headers, observe: 'response' })
+      .subscribe({
+        next: (response) => {
+          if (response.status === 201) {
+            this.status = `¡Puntuación guardada con éxito! Su puntuación final fue de ${this.finalScore} puntos.`;
+            this.savedSuccessfully = true;
+            localStorage.removeItem('lastGameResult');
+          } else if (response.status === 401) {
+            this.status = 'Error al guardar puntuación: sesión expirada. Inicie sesión de nuevo.';
+            sessionStorage.removeItem('authToken');
+            window.dispatchEvent(new Event('auth-change'));
+          } else {
+            this.status = `Error al guardar puntuación: ${response.status}`;
           }
-        });
-    } catch (error) {
-      this.status = 'Error de conexión. No se pudo guardar la puntuación.';
-    } finally {
-      localStorage.removeItem('lastGameResult');
-    }
+          this.savingInProgress = false;
+          this.cd.detectChanges();
+        },
+        error: (err) => {
+          this.status = 'Error de conexión.';
+          this.savingInProgress = false;
+          this.cd.detectChanges();
+        }
+      });
   }
 
   restartGame(): void {
