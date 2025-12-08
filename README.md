@@ -2,9 +2,6 @@
 
 A classic 2D space shooter game built with the **Angular** framework. Take control of your missile launcher, aim, and defend against incoming UFOs!
 
-![Gameplay Screenshot](https://via.placeholder.com/800x450.png?text=Add+a+GIF+or+Screenshot+of+Your+Game!)
-*(Suggestion: Replace the placeholder above with a real screenshot or GIF of your game in action!)*
-
 ---
 
 ## 🎮 How to Play
@@ -32,7 +29,7 @@ Make sure you have Node.js and the Angular CLI installed on your machine.
 
 1. Clone the repository:
    ```bash
-   git clone https://github.com/your-username/ufo-battle-game-angular.git
+   git clone https://github.com/vieir4ndo/ufo-battle-game-angular.git
    ```
 2. Navigate to the project directory and install dependencies:
    ```bash
