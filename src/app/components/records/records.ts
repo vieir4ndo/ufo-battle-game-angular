@@ -32,7 +32,6 @@ export class Records implements OnInit {
         next: (data) => {
           this.records = data || [];
           this.status = (data && data.length > 0) ? null : 'No hay récords disponibles.';
-          console.log(this.status);
           this.cd.detectChanges();
         },
         error: (err) => {

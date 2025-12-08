@@ -3,7 +3,7 @@
   <ng-container *ngIf="status">
     <div id="status" class="status-message">{{ status }}</div>
   </ng-container>
-  <div *ngIf="!isLoggedIn" class="ufo-form">
+  <div class="ufo-form">
     <div class="field">
       <label for="username">Usuario</label>
       <input id="username" type="text" [(ngModel)]="username" />
@@ -14,12 +14,6 @@
     </div>
     <div class="field">
       <button class="menu-button" (click)="loginUser()" [disabled]="loginInProgress">Login</button>
-    </div>
-  </div>
-  <div *ngIf="isLoggedIn" class="ufo-form">
-    <p class="status-message">Ya has iniciado sesión.</p>
-    <div class="field">
-      <button id="logoutBtn" class="menu-button" (click)="logout()">Logout</button>
     </div>
   </div>
 </div>

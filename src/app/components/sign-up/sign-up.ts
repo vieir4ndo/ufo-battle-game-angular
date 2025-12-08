@@ -36,7 +36,9 @@ export class SignUp {
         this.cd.detectChanges();
 
 
-        this.http.get(`/api/users/${encodeURIComponent(this.username)}`)
+        this.http.get(`/api/users/${encodeURIComponent(this.username)}`, {
+            headers: { 'Cache-Control': 'no-cache' },
+        })
             .subscribe({
                 next: (response: any) => {
                     this.usernameError = 'El nombre de usuario ya está en uso.';

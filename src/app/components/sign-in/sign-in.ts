@@ -1,8 +1,9 @@
-import { ChangeDetectorRef, Component, OnInit, ViewEncapsulation, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, ViewEncapsulation } from '@angular/core';
 import { HttpClient, HttpErrorResponse, HttpParams } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { finalize } from 'rxjs/operators';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-sign-in',
@@ -12,10 +13,11 @@ import { finalize } from 'rxjs/operators';
   styleUrls: ['./sign-in.css'],
   encapsulation: ViewEncapsulation.None
 })
-export class SignIn implements OnInit {
+export class SignIn {
 
   constructor(private readonly http: HttpClient,
-    private readonly cd: ChangeDetectorRef
+    private readonly cd: ChangeDetectorRef,
+    private readonly router: Router
   ) { }
 
   username = '';
@@ -23,10 +25,6 @@ export class SignIn implements OnInit {
   status = '';
   loginInProgress = false;
   isLoggedIn = false;
-
-  ngOnInit(): void {
-    this.checkAuthStatus();
-  }
 
   loginUser(): void {
     if (!this.username || !this.password) {
@@ -53,7 +51,7 @@ export class SignIn implements OnInit {
               sessionStorage.setItem('authToken', token);
               window.dispatchEvent(new Event('auth-change'));
               this.status = '';
-              this.isLoggedIn = true;
+              this.router.navigate(['/']);
             } else {
               this.status = 'Error: No se recibió el token de autenticación.';
             }
@@ -72,17 +70,5 @@ export class SignIn implements OnInit {
           console.error('Login failed:', err);
         }
       });
-  }
-
-  checkAuthStatus(): void {
-    const token = sessionStorage.getItem('authToken');
-    this.isLoggedIn = !!token;
-  }
-
-  logout(): void {
-    sessionStorage.removeItem('authToken');
-    window.dispatchEvent(new Event('auth-change'));
-    this.isLoggedIn = false;
-    this.cd.detectChanges();
   }
 }

@@ -48,8 +48,13 @@ export class App implements OnInit {
 
   checkAuthStatus(): void {
     const token = sessionStorage.getItem('authToken');
-    console.log('Auth token:', token);
     this.isLoggedIn = token != null;
+    this.cd.detectChanges();
+  }
+
+  logout(): void {
+    sessionStorage.removeItem('authToken');
+    window.dispatchEvent(new Event('auth-change'));
     this.cd.detectChanges();
   }
 }
