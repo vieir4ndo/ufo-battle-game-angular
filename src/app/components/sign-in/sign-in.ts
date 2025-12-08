@@ -16,9 +16,9 @@ import { finalize } from 'rxjs/operators';
 export class SignIn implements OnInit {
 
   constructor(private readonly http: HttpClient,
-              private readonly router: Router,
-              private readonly cd: ChangeDetectorRef
-  ) {}
+    private readonly router: Router,
+    private readonly cd: ChangeDetectorRef
+  ) { }
 
   username = '';
   password = '';

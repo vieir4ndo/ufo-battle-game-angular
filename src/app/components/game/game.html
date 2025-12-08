@@ -1,9 +1,13 @@
 <div class="background">
   <div #background class="background-layer">
-    <app-ufo *ngFor="let ufo of ufos" [top]="ufo.top" [left]="ufo.left" [id]="ufo.id" [gamePaused]="gamePaused" [hit]="ufo.hit" (positionChange)="onPositionChange($event.id, $event.position)" />
-    <app-missel [gamePaused]="gamePaused" [hitUfo]="hitUfo" (positionChange)="misselLaunched($event)" (missedLaunchEvent)="onMissedLaunchEvent()" />
-    <img (click)="resumeGame()" #playBtn id="play-button" src="/assets/imgs/play.png" alt="Play" style="height:30px;width:30px;" class="disabled">
-    <img (click)="pauseGame()" #pauseBtn id="pause-button" src="/assets/imgs/pause.png" alt="Pause" style="height:30px;width:30px;">
+    <app-ufo *ngFor="let ufo of ufos" [top]="ufo.top" [left]="ufo.left" [id]="ufo.id" [gamePaused]="gamePaused"
+      [hit]="ufo.hit" (positionChange)="onPositionChange($event.id, $event.position)" />
+    <app-missel [gamePaused]="gamePaused" [hitUfo]="hitUfo" (positionChange)="misselLaunched($event)"
+      (missedLaunchEvent)="onMissedLaunchEvent()" />
+    <img (click)="resumeGame()" #playBtn id="play-button" src="/assets/imgs/play.png" alt="Play"
+      style="height:30px;width:30px;" class="disabled">
+    <img (click)="pauseGame()" #pauseBtn id="pause-button" src="/assets/imgs/pause.png" alt="Pause"
+      style="height:30px;width:30px;">
     <div #loginStatus id="login-status" class="glass-background login-status"></div>
     <div #timer class="glass-background" id="timer">60s</div>
     <div #points class="glass-background" id='points'>0</div>

@@ -1,13 +1,57 @@
-# JuegoUfoBattleAngular
+# UFO Battle Game 🛸
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.0.
+A classic 2D space shooter game built with the **Angular** framework. Take control of your missile launcher, aim, and defend against incoming UFOs!
 
-## Development server
+![Gameplay Screenshot](https://via.placeholder.com/800x450.png?text=Add+a+GIF+or+Screenshot+of+Your+Game!)
+*(Suggestion: Replace the placeholder above with a real screenshot or GIF of your game in action!)*
 
-To start a local development server, run:
+---
+
+## 🎮 How to Play
+
+1.  Start the game.
+2.  Use the **Arrow Keys** (`←` and `→`) to move your missile launcher horizontally.
+3.  Press the **Spacebar** to fire a missile.
+4.  Your mission: Hit the UFOs and don't let them get away!
+
+## ✨ Features
+
+*   **Keyboard Controls:** Simple and intuitive controls for movement and shooting.
+*   **Game Loop:** Classic game loop demonstrating component interaction and state management.
+*   **Built with Angular:** A modern web application showcasing component-based architecture.
+
+## 🚀 Getting Started
+
+This project was generated with Angular CLI. To get a local copy up and running, follow these simple steps.
+
+### Prerequisites
+
+Make sure you have Node.js and the Angular CLI installed on your machine.
+
+### Installation & Running
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/your-username/ufo-battle-game-angular.git
+   ```
+2. Navigate to the project directory and install dependencies:
+   ```bash
+   cd ufo-battle-game-angular
+   npm install
+   ```
+3. Run the development server:
+   ```bash
+   ng serve
+   ```
+
+Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+
+## 🛠️ Available Scripts
 
 ```bash
-ng serve
+ng build      # Builds the project for production.
+ng test       # Runs unit tests via Karma.
+ng generate  # Scaffolds new components, directives, pipes, etc.
 ```
 
 Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.

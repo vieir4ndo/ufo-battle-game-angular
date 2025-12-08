@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, OnDestroy, OnInit, output, Output, ViewChild } from '@angular/core';
+import { Component, EventEmitter, HostListener, Input, OnDestroy, OnInit, output, Output, ViewChild } from '@angular/core';
 import { environment } from '../../../../../environment';
 import { Position } from '../../../../models/position.model';
 
@@ -18,12 +18,10 @@ export class Missel implements OnInit, OnDestroy {
 
   private keysPressed: { [key: string]: boolean } = {};
   private pid: any;
-  private hstep: number = environment.missel_hstep;
+  private hstep: number = environment.MISSEL_STEP;
   private alreadyLaunched: boolean = false;
 
   ngOnInit(): void {
-    document.addEventListener('keydown', this.keyboardController.bind(this));
-    document.addEventListener('keyup', this.keyboardController.bind(this));
     setInterval(() => this.handlePlayerActions(), 15);
   }
 
@@ -81,7 +79,6 @@ export class Missel implements OnInit, OnDestroy {
     if (!el.style.width) el.style.width = el.offsetWidth + 'px';
 
     let hpos_m = parseInt(el.style.left);
-    const misWidth = parseInt(el.style.width);
 
     let newLeft = hpos_m - this.hstep;
     if (newLeft < 0) newLeft = 0;
@@ -137,8 +134,16 @@ export class Missel implements OnInit, OnDestroy {
   }
 
   ngOnDestroy(): void {
-    document.removeEventListener('keydown', this.keyboardController.bind(this));
-    document.removeEventListener('keyup', this.keyboardController.bind(this));
     clearInterval(this.pid);
+  }
+
+  @HostListener('document:keydown', ['$event'])
+  onKeyDown(event: KeyboardEvent) {
+    this.keyboardController(event);
+  }
+
+  @HostListener('document:keyup', ['$event'])
+  onKeyUp(event: KeyboardEvent) {
+    this.keyboardController(event);
   }
 }

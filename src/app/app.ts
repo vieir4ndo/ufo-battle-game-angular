@@ -10,7 +10,7 @@ import { Router, RouterOutlet } from '@angular/router';
 export class App {
   protected readonly title = signal('juego_ufo_battle_angular');
 
-  constructor(private readonly router: Router) {}
+  constructor(private readonly router: Router) { }
 
   goToLogin() {
     this.router.navigate(['/login']);

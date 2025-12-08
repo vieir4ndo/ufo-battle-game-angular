@@ -1,6 +1,5 @@
 import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
 import { environment } from '../../../environment';
 import { CommonModule } from '@angular/common';
 
@@ -16,7 +15,7 @@ export class Settings implements OnInit {
   gameTime: number = environment.DEFAULT_GAME_TIME;
   statusMessage: string = '';
 
-  constructor(private router: Router) {}
+  constructor() { }
 
   ngOnInit(): void {
     this.loadSettings();

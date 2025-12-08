@@ -31,11 +31,11 @@
 }
 
 .main-container {
-    display: flex;
-    justify-content: center;
-    padding-top: 76.5px;
-    padding-bottom: 1rem;
-    box-sizing: border-box;
-    width: 100vw;
-    overflow: auto;
+  display: flex;
+  justify-content: center;
+  padding-top: 76.5px;
+  padding-bottom: 1rem;
+  box-sizing: border-box;
+  width: 100vw;
+  overflow: auto;
 }

@@ -3,13 +3,7 @@ import { CommonModule } from '@angular/common';
 import { HttpClient, HttpParams, HttpHeaders } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { environment } from '../../../environment';
-
-export interface GameResult {
-  score: number;
-  ufoCount: number;
-  gameTime: number;
-  victory: boolean;
-}
+import { GameResult } from '../../models/game.result.model';
 
 @Component({
   selector: 'app-game-over',

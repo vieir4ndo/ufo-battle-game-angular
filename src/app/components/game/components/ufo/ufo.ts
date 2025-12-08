@@ -19,7 +19,7 @@ export class Ufo implements AfterViewInit, OnDestroy {
 
   private ufoIntervalId: any;
   private direction: number = 1;
-  private ufo_hstep: number = environment.ufo_hstep;
+  private ufo_hstep: number = environment.UFO_STEP;
 
   ngAfterViewInit(): void {
     this.ufoIntervalId = setInterval(() => {
